@@ -16,7 +16,6 @@
       --accent: #38bdf8;
       --accent-2: #818cf8;
       --green: #34d399;
-      --amber: #fbbf24;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -89,13 +88,13 @@
 
     .nav-links {
       display: flex;
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: color 0.15s;
     }
 
@@ -109,7 +108,7 @@
       padding: 0 1.25rem 3rem;
     }
 
-    /* Hero */
+    /* 1. Professional Summary (Hero) */
     header {
       padding: 3.25rem 0 2.5rem;
       border-bottom: 1px solid var(--border);
@@ -190,37 +189,9 @@
       color: #090d16;
     }
 
-    /* Metrics Strip */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.85rem;
-      margin-top: 2rem;
-    }
-
-    .metric-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
-    }
-
-    .metric-value {
-      font-family: var(--mono);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .metric-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
-    }
-
     /* Sections */
     section {
-      padding: 2.75rem 0;
+      padding: 2.5rem 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -232,7 +203,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
@@ -249,89 +220,87 @@
       color: var(--muted);
     }
 
-    /* Interactive Terminal Playground */
-    .terminal {
-      background: #060911;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    /* 2. Technical Skills */
+    .skills-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
     }
 
-    .terminal-bar {
-      background: #111827;
-      padding: 0.65rem 1rem;
+    .skill-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .skills-category {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .skill-tag {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+
+    /* 3. Experience, 5. Certifications, 6. Education */
+    .item-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
+      align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
 
-    .dots {
-      display: flex;
-      gap: 0.4rem;
-      align-items: center;
+    .item-title {
+      font-weight: 700;
+      font-size: 1.1rem;
     }
 
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .dot-r { background: #ef4444; }
-    .dot-y { background: #f59e0b; }
-    .dot-g { background: #10b981; }
-
-    .terminal-title {
+    .item-date {
       font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-left: 0.5rem;
-    }
-
-    .terminal-controls {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .sim-btn {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(56, 189, 248, 0.12);
+      font-size: 0.82rem;
       color: var(--accent);
-      cursor: pointer;
-      transition: all 0.15s;
     }
 
-    .sim-btn:hover {
-      background: var(--accent);
-      color: #090d16;
+    .item-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .item ul {
+      padding-left: 1.25rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .item li {
+      margin-bottom: 0.5rem;
+    }
+
+    .highlight {
+      color: var(--text);
       font-weight: 600;
     }
 
-    .terminal-body {
-      padding: 1.1rem 1.25rem;
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      min-height: 175px;
-      max-height: 240px;
-      overflow-y: auto;
-      color: #e2e8f0;
-      line-height: 1.65;
-    }
-
-    .log-muted { color: #64748b; }
-    .log-accent { color: #38bdf8; }
-    .log-green { color: #34d399; }
-    .log-amber { color: #fbbf24; }
-
-    /* Project Cards & Architecture Diagrams */
+    /* 4. Projects */
     .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -373,24 +342,6 @@
 
     .project-link:hover {
       text-decoration: underline;
-    }
-
-    .arch-box {
-      background: rgba(6, 9, 17, 0.75);
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      border-radius: 8px;
-      padding: 0.85rem;
-      margin-bottom: 1rem;
-      overflow-x: auto;
-    }
-
-    .arch-label {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.5rem;
     }
 
     .project-list {
@@ -448,86 +399,6 @@
       border-left: 3px solid var(--accent-2);
     }
 
-    /* Experience */
-    .item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .item-title {
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    .item-date {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--accent);
-    }
-
-    .item-meta {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .item ul {
-      padding-left: 1.25rem;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .item li {
-      margin-bottom: 0.5rem;
-    }
-
-    .highlight {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Skills */
-    .skills-grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-
-    .skill-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem;
-    }
-
-    .skills-category {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.65rem;
-    }
-
-    .skills-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .skill-tag {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      padding: 0.25rem 0.6rem;
-      border-radius: 5px;
-      font-size: 0.82rem;
-      color: #e2e8f0;
-    }
-
     footer {
       text-align: center;
       padding-top: 2rem;
@@ -545,29 +416,32 @@
 <body>
   <nav>
     <div class="nav-inner">
-      <a href="#" class="nav-brand">
+      <a href="#summary" class="nav-brand">
         <span class="status-dot"></span>
         ansuman.dev
       </a>
       <div class="nav-links">
-        <a href="#playground">Agent Sandbox</a>
-        <a href="#projects">Projects</a>
+        <a href="#summary">Summary</a>
+        <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Stack</a>
-        <a href="#credentials">Credentials</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#education">Education</a>
       </div>
     </div>
   </nav>
 
   <div class="container">
-    <!-- HERO -->
-    <header>
+    <!-- 1. PROFESSIONAL SUMMARY -->
+    <header id="summary">
       <div class="eyebrow">// AI Software Engineer &bull; Distributed Systems</div>
       <h1>Ansuman Rath</h1>
       <div class="subtitle">Building Stateful Agentic Workflows, RAG Pipelines &amp; High-Throughput Python Backends</div>
       <p class="bio">
-        Software Engineer with 3+ years of experience designing and deploying production-grade backend architectures,
-        asynchronous FastAPI services, and multi-agent GenAI systems with deterministic guardrails and observability.
+        Software Engineer with 3+ years of experience designing and deploying production-grade full-stack platforms,
+        scalable backend architectures, and GenAI systems. Experienced in distributed systems, asynchronous processing,
+        REST APIs, modern React/TypeScript frontends, agentic workflows, and Retrieval Augmented Generation (RAG)
+        pipelines using Python, FastAPI, PostgreSQL, Redis, and Cloud Platforms (AWS, Azure, GCP).
       </p>
       <div class="links">
         <a href="https://github.com/ansumanrath54" target="_blank" class="btn btn-primary">GitHub &nearr;</a>
@@ -575,57 +449,110 @@
         <a href="mailto:ansumanrath54@gmail.com" class="btn">ansumanrath54@gmail.com</a>
         <a href="tel:+917978911074" class="btn">+91-7978911074</a>
       </div>
-
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-value">-20% MTTR</div>
-          <div class="metric-label">Autonomous ITOps Incident Triage</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">&lt; 200ms</div>
-          <div class="metric-label">API Latency @ 99.9% Uptime</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">4-Node DAG</div>
-          <div class="metric-label">Stateful Multi-Agent Orchestration</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">500+ Users</div>
-          <div class="metric-label">Multi-Tenant Enterprise Deployment</div>
-        </div>
-      </div>
     </header>
 
-    <!-- INTERACTIVE AGENT SANDBOX -->
-    <section id="playground">
+    <!-- 2. TECHNICAL SKILLS -->
+    <section id="skills">
       <div class="section-header">
-        <h2>Interactive Agent Trace Simulator</h2>
-        <span class="section-tag">Click a workflow to inspect execution telemetry</span>
+        <h2>Technical Skills</h2>
+        <span class="section-tag">Languages &bull; AI &bull; Backend &amp; Cloud</span>
       </div>
-      <div class="terminal">
-        <div class="terminal-bar">
-          <div class="dots">
-            <span class="dot dot-r"></span>
-            <span class="dot dot-y"></span>
-            <span class="dot dot-g"></span>
-            <span class="terminal-title">langgraph-runtime &mdash; zsh</span>
-          </div>
-          <div class="terminal-controls">
-            <button class="sim-btn" onclick="runSim('apex')">&#9654; Run ApexAlpha (SEC Research)</button>
-            <button class="sim-btn" onclick="runSim('triage')">&#9654; Run Log Triage (RCA)</button>
+
+      <div class="skills-grid-cards">
+        <div class="skill-panel">
+          <div class="skills-category">Languages</div>
+          <div class="skills-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">TypeScript / JavaScript</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">SQL (PostgreSQL, MySQL)</span>
+            <span class="skill-tag">HTML5 / CSS3</span>
           </div>
         </div>
-        <div class="terminal-body" id="terminal-output">
-          <div class="log-muted">$ ready &mdash; select an agentic pipeline above to simulate a live DAG execution trace...</div>
+
+        <div class="skill-panel">
+          <div class="skills-category">AI &amp; Frameworks</div>
+          <div class="skills-tags">
+            <span class="skill-tag">Agentic Tool-Calling</span>
+            <span class="skill-tag">LLM APIs</span>
+            <span class="skill-tag">LangGraph</span>
+            <span class="skill-tag">LangChain</span>
+            <span class="skill-tag">AutoGen</span>
+            <span class="skill-tag">Model Context Protocol (MCP)</span>
+            <span class="skill-tag">Prompt Engineering</span>
+            <span class="skill-tag">RAG</span>
+            <span class="skill-tag">Vector Databases</span>
+            <span class="skill-tag">Embedding Models</span>
+            <span class="skill-tag">Semantic Search</span>
+            <span class="skill-tag">LLMOps &amp; Observability</span>
+            <span class="skill-tag">LLMs (OpenAI, Claude, Llama)</span>
+            <span class="skill-tag">Hugging Face</span>
+          </div>
+        </div>
+
+        <div class="skill-panel">
+          <div class="skills-category">Backend &amp; Cloud</div>
+          <div class="skills-tags">
+            <span class="skill-tag">FastAPI</span>
+            <span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">React.js</span>
+            <span class="skill-tag">Microservices</span>
+            <span class="skill-tag">RabbitMQ</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Kubernetes</span>
+            <span class="skill-tag">PostgreSQL (PGVector)</span>
+            <span class="skill-tag">Redis</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Azure / GCP / AWS</span>
+            <span class="skill-tag">CI/CD</span>
+            <span class="skill-tag">Keycloak &amp; OAuth 2.0 (OIDC/JWT)</span>
+            <span class="skill-tag">HashiCorp Vault</span>
+            <span class="skill-tag">Asyncio</span>
+            <span class="skill-tag">Git</span>
+          </div>
+        </div>
+
+        <div class="skill-panel">
+          <div class="skills-category">Core Concepts</div>
+          <div class="skills-tags">
+            <span class="skill-tag">System Design (HLD &amp; LLD)</span>
+            <span class="skill-tag">Data Structures &amp; Algorithms</span>
+            <span class="skill-tag">OOP &amp; API Design</span>
+            <span class="skill-tag">TDD</span>
+            <span class="skill-tag">Full-Stack Architecture</span>
+            <span class="skill-tag">Event-Driven Architecture (Kafka concepts)</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FEATURED PROJECTS -->
+    <!-- 3. EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header">
+        <h2>Experience</h2>
+        <span class="section-tag">Enterprise AI &amp; Distributed Backend</span>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">Software Engineer / Associate &mdash; Cognizant</div>
+          <div class="item-date">Sep 2023 &ndash; Present</div>
+        </div>
+        <div class="item-meta">Bengaluru, India</div>
+        <ul>
+          <li>Designed and deployed the <span class="highlight">Autonomous ITOps Toolkit</span>, embedding full-stack features and stateful GenAI reasoning loops into ServiceNow via REST APIs to automate critical incident analysis, <span class="highlight">reducing MTTR by 20%</span> and <span class="highlight">query latency by 35%</span>.</li>
+          <li>Architected and deployed a production-grade distributed backend for an Autonomous ITOps platform using Python, FastAPI, React/TypeScript dashboards, RabbitMQ, and PostgreSQL; optimized SQL query execution and indexing to sustain <span class="highlight">sub-200ms processing latency with 99.9% uptime</span>.</li>
+          <li>Architected stateful GenAI reasoning workflows and agentic tool-calling patterns using <span class="highlight">LangGraph, custom MCP connectors, and hybrid RAG (PGVector)</span> across 4 enterprise AI modules, automating RCA and consolidating 100+ duplicate knowledge base articles.</li>
+          <li>Designed a pluggable, secure service-to-service architecture using OAuth 2.0 / OIDC (JWT bearer tokens) and Keycloak SSO, integrating 2+ identity providers (Azure AD, Google) and 3+ secret managers (HashiCorp Vault, Azure Key Vault, AWS Secrets Manager).</li>
+          <li>Containerized monolithic VM-based workloads into Docker microservices orchestrated via CI/CD, standardizing multi-tenant deployments across cloud environments for <span class="highlight">500+ active enterprise engineers</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS -->
     <section id="projects">
       <div class="section-header">
-        <h2>Featured AI &amp; Systems Projects</h2>
-        <span class="section-tag">Architecture + Production Guardrails</span>
+        <h2>Projects</h2>
+        <span class="section-tag">AI Agents &amp; Backend Systems</span>
       </div>
 
       <!-- Project 1: ApexAlpha -->
@@ -633,37 +560,6 @@
         <div class="project-header">
           <div class="project-title">ApexAlpha: Multi-Agent Financial Research &amp; SEC Analytics Engine</div>
           <a href="https://github.com/ansumanrath54/financial-research-engine" target="_blank" class="project-link">github.com/ansumanrath54/financial-research-engine &nearr;</a>
-        </div>
-
-        <div class="arch-box">
-          <div class="arch-label">System Topology (LangGraph 4-Node DAG)</div>
-          <svg width="100%" height="74" viewBox="0 0 760 74" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="14" width="145" height="46" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.4"/>
-            <text x="76" y="34" fill="#f8fafc" font-family="monospace" font-size="11" text-anchor="middle" font-weight="bold">Supervisor</text>
-            <text x="76" y="49" fill="#94a3b8" font-family="monospace" font-size="9.5" text-anchor="middle">Query Router</text>
-
-            <path d="M150 28 L195 20" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="3 3"/>
-            <path d="M150 46 L195 54" stroke="#818cf8" stroke-width="1.4" stroke-dasharray="3 3"/>
-
-            <rect x="198" y="4" width="170" height="30" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/>
-            <text x="283" y="23" fill="#38bdf8" font-family="monospace" font-size="10.5" text-anchor="middle">SEC Worker (EDGAR)</text>
-
-            <rect x="198" y="40" width="170" height="30" rx="6" fill="#111827" stroke="#818cf8" stroke-width="1.2"/>
-            <text x="283" y="59" fill="#818cf8" font-family="monospace" font-size="10.5" text-anchor="middle">Market Worker (Yahoo)</text>
-
-            <path d="M370 20 L418 32" stroke="#38bdf8" stroke-width="1.4"/>
-            <path d="M370 54 L418 42" stroke="#818cf8" stroke-width="1.4"/>
-
-            <rect x="420" y="14" width="160" height="46" rx="8" fill="#111827" stroke="#34d399" stroke-width="1.4"/>
-            <text x="500" y="34" fill="#34d399" font-family="monospace" font-size="11" text-anchor="middle" font-weight="bold">Pydantic Validator</text>
-            <text x="500" y="49" fill="#94a3b8" font-family="monospace" font-size="9.5" text-anchor="middle">Schema + Retry Guard</text>
-
-            <path d="M582 37 L622 37" stroke="#34d399" stroke-width="1.4"/>
-
-            <rect x="625" y="14" width="130" height="46" rx="8" fill="#111827" stroke="#fbbf24" stroke-width="1.4"/>
-            <text x="690" y="34" fill="#fbbf24" font-family="monospace" font-size="11" text-anchor="middle" font-weight="bold">Telemetry</text>
-            <text x="690" y="49" fill="#94a3b8" font-family="monospace" font-size="9.5" text-anchor="middle">Token / Cost Log</text>
-          </svg>
         </div>
 
         <ul class="project-list">
@@ -695,33 +591,6 @@
           <a href="https://github.com/ansumanrath54/log-triage" target="_blank" class="project-link">github.com/ansumanrath54/log-triage &nearr;</a>
         </div>
 
-        <div class="arch-box">
-          <div class="arch-label">Ingestion &amp; RCA Pipeline</div>
-          <svg width="100%" height="64" viewBox="0 0 760 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="10" width="160" height="44" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.4"/>
-            <text x="84" y="29" fill="#f8fafc" font-family="monospace" font-size="11" text-anchor="middle" font-weight="bold">Async FastAPI</text>
-            <text x="84" y="44" fill="#94a3b8" font-family="monospace" font-size="9.5" text-anchor="middle">Log Stream Ingestion</text>
-
-            <path d="M166 32 L212 32" stroke="#38bdf8" stroke-width="1.4"/>
-
-            <rect x="215" y="10" width="175" height="44" rx="8" fill="#111827" stroke="#818cf8" stroke-width="1.4"/>
-            <text x="302" y="29" fill="#818cf8" font-family="monospace" font-size="11" text-anchor="middle" font-weight="bold">PostgreSQL Pool</text>
-            <text x="302" y="44" fill="#94a3b8" font-family="monospace" font-size="9.5" text-anchor="middle">Isolated Storage + Migrations</text>
-
-            <path d="M392 32 L438 32" stroke="#818cf8" stroke-width="1.4"/>
-
-            <rect x="440" y="10" width="165" height="44" rx="8" fill="#111827" stroke="#34d399" stroke-width="1.4"/>
-            <text x="522" y="29" fill="#34d399" font-family="monospace" font-size="11" text-anchor="middle" font-weight="bold">RCA Clustering</text>
-            <text x="522" y="44" fill="#94a3b8" font-family="monospace" font-size="9.5" text-anchor="middle">Stack Trace Synthesis</text>
-
-            <path d="M607 32 L645 32" stroke="#34d399" stroke-width="1.4"/>
-
-            <rect x="647" y="10" width="108" height="44" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.4"/>
-            <text x="701" y="29" fill="#f8fafc" font-family="monospace" font-size="11" text-anchor="middle" font-weight="bold">Vite UI</text>
-            <text x="701" y="44" fill="#94a3b8" font-family="monospace" font-size="9.5" text-anchor="middle">React / TS</text>
-          </svg>
-        </div>
-
         <ul class="project-list">
           <li>Built an end-to-end incident diagnosis engine featuring an asynchronous FastAPI backend and a modern React/TypeScript (Vite) analytics console for real-time error triaging and log clustering.</li>
           <li>Architected data ingestion with standalone PostgreSQL via connection-pooled sessions and automated schema migrations, isolating compute from persistent storage for high-concurrency log parsing.</li>
@@ -738,88 +607,10 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
+    <!-- 5. CERTIFICATIONS AND ACHIEVEMENTS -->
+    <section id="certifications">
       <div class="section-header">
-        <h2>Production Experience</h2>
-        <span class="section-tag">Enterprise AI &amp; Distributed Backend</span>
-      </div>
-      <div class="item">
-        <div class="item-header">
-          <div class="item-title">Software Engineer / Associate &mdash; Cognizant</div>
-          <div class="item-date">Sep 2023 &ndash; Present</div>
-        </div>
-        <div class="item-meta">Bengaluru, India</div>
-        <ul>
-          <li>Designed and deployed the <span class="highlight">Autonomous ITOps Toolkit</span>, embedding full-stack features and stateful GenAI reasoning loops into ServiceNow via REST APIs to automate critical incident analysis, <span class="highlight">reducing MTTR by 20%</span> and <span class="highlight">query latency by 35%</span>.</li>
-          <li>Architected and deployed a production-grade distributed backend for an Autonomous ITOps platform using Python, FastAPI, React/TypeScript dashboards, RabbitMQ, and PostgreSQL; optimized SQL query execution and indexing to sustain <span class="highlight">sub-200ms processing latency with 99.9% uptime</span>.</li>
-          <li>Architected stateful GenAI reasoning workflows and agentic tool-calling patterns using <span class="highlight">LangGraph, custom MCP connectors, and hybrid RAG (PGVector)</span> across 4 enterprise AI modules, automating RCA and consolidating 100+ duplicate knowledge base articles.</li>
-          <li>Designed a pluggable, secure service-to-service architecture using OAuth 2.0 / OIDC (JWT bearer tokens) and Keycloak SSO, integrating 2+ identity providers (Azure AD, Google) and 3+ secret managers (HashiCorp Vault, Azure Key Vault, AWS Secrets Manager).</li>
-          <li>Containerized monolithic VM-based workloads into Docker microservices orchestrated via CI/CD, standardizing multi-tenant deployments across cloud environments for <span class="highlight">500+ active enterprise engineers</span>.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- TECHNICAL SKILLS -->
-    <section id="skills">
-      <div class="section-header">
-        <h2>Technical Stack</h2>
-        <span class="section-tag">AI Orchestration &bull; Backend &bull; Cloud</span>
-      </div>
-
-      <div class="skills-grid-cards">
-        <div class="skill-panel">
-          <div class="skills-category">AI &amp; Agentic Frameworks</div>
-          <div class="skills-tags">
-            <span class="skill-tag">LangGraph</span>
-            <span class="skill-tag">LangChain</span>
-            <span class="skill-tag">AutoGen</span>
-            <span class="skill-tag">MCP Connectors</span>
-            <span class="skill-tag">Agentic Tool-Calling</span>
-            <span class="skill-tag">Hybrid RAG</span>
-            <span class="skill-tag">PGVector / Vector DBs</span>
-            <span class="skill-tag">Semantic Search</span>
-            <span class="skill-tag">LLMOps &amp; Telemetry</span>
-            <span class="skill-tag">OpenAI / Claude / Llama</span>
-          </div>
-        </div>
-
-        <div class="skill-panel">
-          <div class="skills-category">Backend, Data &amp; Messaging</div>
-          <div class="skills-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Asyncio / HTTPX</span>
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">Redis</span>
-            <span class="skill-tag">RabbitMQ</span>
-            <span class="skill-tag">Microservices</span>
-            <span class="skill-tag">REST APIs</span>
-            <span class="skill-tag">TypeScript / React</span>
-          </div>
-        </div>
-
-        <div class="skill-panel">
-          <div class="skills-category">Cloud, Security &amp; Core</div>
-          <div class="skills-tags">
-            <span class="skill-tag">Docker &amp; Kubernetes</span>
-            <span class="skill-tag">GCP / Azure / AWS</span>
-            <span class="skill-tag">CI/CD</span>
-            <span class="skill-tag">OAuth 2.0 / OIDC / JWT</span>
-            <span class="skill-tag">Keycloak SSO</span>
-            <span class="skill-tag">HashiCorp Vault</span>
-            <span class="skill-tag">System Design (HLD/LLD)</span>
-            <span class="skill-tag">Data Structures &amp; Algos</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CREDENTIALS & EDUCATION -->
-    <section id="credentials">
-      <div class="section-header">
-        <h2>Certifications, Achievements &amp; Education</h2>
+        <h2>Certifications and Achievements</h2>
         <span class="section-tag">Verified Credentials</span>
       </div>
       <div class="item">
@@ -827,52 +618,28 @@
           <li><span class="highlight">Claude Certified Architect Foundation</span> &mdash; Anthropic</li>
           <li><span class="highlight">Associate Cloud Engineer</span> &mdash; Google Cloud Platform</li>
           <li><span class="highlight">1st Place / Winner, Competitive Programming Contest</span> &mdash; Annual Technical Fest, IIT Bhubaneswar</li>
-          <li><span class="highlight">B.Tech in Electrical Engineering (CGPA: 9.06)</span> &mdash; Odisha University of Technology and Research (2023)</li>
         </ul>
       </div>
     </section>
 
+    <!-- 6. EDUCATION -->
+    <section id="education">
+      <div class="section-header">
+        <h2>Education</h2>
+        <span class="section-tag">Academic Background</span>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">Odisha University of Technology and Research</div>
+          <div class="item-date">Graduated: 2023</div>
+        </div>
+        <div class="item-meta">Bachelor of Technology in Electrical Engineering &bull; CGPA: 9.06 &bull; Odisha, India</div>
+      </div>
+    </section>
+
     <footer>
-      &copy; 2026 Ansuman Rath &bull; Engineered with Zero-Dependency HTML/CSS/SVG
+      &copy; 2026 Ansuman Rath
     </footer>
   </div>
-
-  <script>
-    const traces = {
-      apex: [
-        { cls: "log-accent", text: "[00:00.04] [Supervisor] Dispatching query: 'Analyze AAPL 10-K liquidity & risk factors'" },
-        { cls: "log-muted",  text: "[00:00.18] [SEC_Worker] Resolved CIK 0000320193 -> fetching 10-K XBRL via async HTTPX..." },
-        { cls: "log-muted",  text: "[00:00.22] [Market_Worker] Fetching live valuation multiples & volatility snapshot..." },
-        { cls: "log-green",  text: "[00:00.64] [Pydantic_Validator] Schema verified (0 hallucinated fields, retry_count=0)" },
-        { cls: "log-amber",  text: "[00:00.68] [Telemetry] Completed in 640ms | tokens: 1,420 | est_cost: $0.0038" }
-      ],
-      triage: [
-        { cls: "log-accent", text: "[00:00.02] [FastAPI_Ingest] Received batch of 2,500 production stack traces" },
-        { cls: "log-muted",  text: "[00:00.09] [PG_Pool] Connection acquired (pool_size=20) -> persisting normalized events" },
-        { cls: "log-muted",  text: "[00:00.21] [RCA_Engine] Clustered 2,500 logs into 3 root-cause signatures (94% noise reduction)" },
-        { cls: "log-green",  text: "[00:00.38] [Remediation] Top cluster: PoolTimeoutError -> suggested max_overflow=30" },
-        { cls: "log-amber",  text: "[00:00.41] [Done] P99 API response: 148ms | pushed to React/Vite console" }
-      ]
-    };
-
-    let timerIds = [];
-
-    function runSim(type) {
-      timerIds.forEach(clearTimeout);
-      timerIds = [];
-      const out = document.getElementById("terminal-output");
-      out.innerHTML = "";
-      traces[type].forEach((step, idx) => {
-        const id = setTimeout(() => {
-          const line = document.createElement("div");
-          line.className = step.cls;
-          line.textContent = step.text;
-          out.appendChild(line);
-          out.scrollTop = out.scrollHeight;
-        }, idx * 380);
-        timerIds.push(id);
-      });
-    }
-  </script>
 </body>
 </html>
